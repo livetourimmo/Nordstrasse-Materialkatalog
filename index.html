@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material- &amp; Ausbaukatalog — Nordstrasse 3, Amriswil</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --color-brand-primary: #506764;     /* Mineraltann */
+      --color-brand-secondary: #B9C3B1;   /* Küchensalbei */
+      --color-brand-bg: #FAF8F5;          /* Cremeweiss */
+      --color-brand-dark: #1C2022;        /* Atlantik Black */
+      --color-brand-accent: #B5945B;      /* Warmbronze */
+      
+      --color-white: #ffffff;
+      --color-border: rgba(0, 0, 0, 0.08);
+      
+      --shadow-sm: 0 2px 8px rgba(28, 32, 34, 0.03);
+      --shadow-md: 0 10px 30px rgba(28, 32, 34, 0.06);
+      --shadow-lg: 0 20px 50px rgba(28, 32, 34, 0.12);
+      
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-brand-bg);
+      color: var(--color-brand-dark);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 900px) {
+      .app-layout {
+        flex-direction: column;
+      }
+    }
+
+    /* Sidebar */
+    aside {
+      width: 320px;
+      background-color: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      padding: 2.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      aside {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 2rem 1.5rem 1rem;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+    }
+
+    .brand-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--color-brand-accent);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--color-brand-primary);
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition-fast);
+      background-color: var(--color-brand-bg);
+    }
+
+    .search-input:focus {
+      border-color: var(--color-brand-primary);
+      background-color: var(--color-white);
+      box-shadow: 0 0 0 3px rgba(80, 103, 100, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Filters list */
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    @media (max-width: 900px) {
+      .filter-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .filter-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border: none;
+      background: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--color-brand-dark);
+      text-align: left;
+      transition: var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      background-color: rgba(80, 103, 100, 0.05);
+      color: var(--color-brand-primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--color-brand-primary);
+      color: var(--color-brand-bg);
+    }
+
+    .filter-count {
+      font-size: 0.75rem;
+      background-color: rgba(0, 0, 0, 0.05);
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      color: inherit;
+    }
+
+    .filter-btn.active .filter-count {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content */
+    main {
+      flex-grow: 1;
+      padding: 2.5rem 3rem;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        padding: 1.5rem;
+      }
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 1rem;
+    }
+
+    .catalog-meta {
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    .catalog-meta strong {
+      color: var(--color-brand-primary);
+    }
+
+    /* Grid layout */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    /* Card Item */
+    .material-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+    }
+
+    .material-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-brand-accent);
+    }
+
+    .material-img-wrap {
+      height: 180px;
+      overflow: hidden;
+      background-color: #f0f0f0;
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .material-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .material-card:hover .material-img {
+      transform: scale(1.04);
+    }
+
+    .category-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 0.25rem 0.6rem;
+      background-color: rgba(28, 32, 34, 0.85);
+      color: #fff;
+      font-size: 0.65rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .material-content {
+      padding: 1.25rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .material-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-brand-primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .material-spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      flex-grow: 1;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 85px 1fr;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.04);
+      padding-bottom: 0.25rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-weight: 500;
+      opacity: 0.5;
+    }
+
+    .spec-value {
+      font-weight: 600;
+      color: var(--color-brand-dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-footer {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--color-border);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.7rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-brand-primary);
+      transition: var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--color-brand-primary);
+      color: var(--color-white);
+      border-color: var(--color-brand-primary);
+    }
+
+    /* Modal Image Zoom */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(28, 32, 34, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 2rem;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-container {
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      background-color: var(--color-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.show .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .modal-close-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .modal-img-wrap {
+      flex-grow: 1;
+      overflow: hidden;
+      background-color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 65vh;
+    }
+
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-info {
+      padding: 1.5rem 2rem;
+      background: var(--color-white);
+    }
+
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-brand-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: var(--color-brand-dark);
+      color: var(--color-brand-bg);
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1001;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--color-brand-accent);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="brand-header">
+        <div class="brand-tag">Materialkatalog</div>
+        <div class="brand-title">Nordstrasse 3</div>
+      </div>
+      
+      <!-- Live Search -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="catalog-search" class="search-input" placeholder="Material suchen..." onkeyup="filterMaterials()">
+      </div>
+      
+      <!-- Category Filters -->
+      <div class="filter-list">
+        <button class="filter-btn active" id="btn-all" onclick="setCategory('all')">
+          <span>📁 Alle Bereiche</span>
+          <span class="filter-count" id="count-all">0</span>
+        </button>
+        <button class="filter-btn" id="btn-aussen" onclick="setCategory('aussen')">
+          <span>🧱 Aussenbereich</span>
+          <span class="filter-count" id="count-aussen">0</span>
+        </button>
+        <button class="filter-btn" id="btn-innen" onclick="setCategory('innen')">
+          <span>🏠 Innenbereich &amp; Küche</span>
+          <span class="filter-count" id="count-innen">0</span>
+        </button>
+        <button class="filter-btn" id="btn-sanitaer" onclick="setCategory('sanitaer')">
+          <span>🚿 Nasszelle</span>
+          <span class="filter-count" id="count-sanitaer">0</span>
+        </button>
+        <button class="filter-btn" id="btn-visu" onclick="setCategory('visu')">
+          <span>📐 Visualisierungen</span>
+          <span class="filter-count" id="count-visu">0</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+      <div class="main-header">
+        <h2 style="font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--color-brand-primary);">Auswahlliste Bemusterung</h2>
+        <div class="catalog-meta">
+          Bereich: <strong id="current-category-label">Alle Bereiche</strong> | 
+          Gefunden: <strong id="visible-count">0</strong> von <strong id="total-count">0</strong>
+        </div>
+      </div>
+
+      <!-- Materials Grid -->
+      <div class="materials-grid" id="materials-container">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Modal for Image Preview -->
+  <div id="image-modal" class="modal-overlay" onclick="closeModal()">
+    <button class="modal-close-btn">&times;</button>
+    <div class="modal-container" onclick="event.stopPropagation()">
+      <div class="modal-img-wrap">
+        <img id="modal-image-src" src="" alt="Großansicht">
+      </div>
+      <div class="modal-info">
+        <div class="modal-title" id="modal-material-title">Materialname</div>
+        <div class="modal-desc" id="modal-material-desc">Spezifikation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="toast-message" class="toast">
+    <span>✓</span>
+    <span id="toast-text">Spezifikation kopiert!</span>
+  </div>
+
+  <script>
+    // Data list of all active materials for Nordstrasse 3
+    const materials = [
+      // AUSSENBEREICH
+      {
+        id: "aussen_putz_eg",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Aussenputz Erdgeschoss",
+        img: "Materialien/Aussenbereich/Aussenputz_Erdgeschoss_Besenstrich_NCS_S_2005-G30Y.png",
+        specs: {
+          "Fabrikat": "NCS S 2005-G30Y (Warm-Salbei)",
+          "Ausführung": "Besenstrichputz vertikal",
+          "Körnung": "Strukturiert / Handwerklich",
+          "Anwendung": "Sockelbereich / Erdgeschoss"
+        }
+      },
+      {
+        id: "aussen_putz_og",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Aussenputz 1. & 2. OG",
+        img: "Materialien/Aussenbereich/Aussenputz_1_2_OG_Abrieb_2mm_NCS_S_1005-G30Y.png",
+        specs: {
+          "Fabrikat": "NCS S 1005-G30Y (Lichtsalbei)",
+          "Ausführung": "Standard-Abrieb 2mm",
+          "Struktur": "Feinkörnig",
+          "Anwendung": "Regelgeschosse (1. & 2. OG)"
+        }
+      },
+      {
+        id: "aussen_putz_dg",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Aussenputz 3. OG",
+        img: "Materialien/Aussenbereich/Aussenputz_3_OG_Abrieb_5mm_NCS_S_3005-G20Y.jpg",
+        specs: {
+          "Fabrikat": "NCS S 3005-G20Y (Moosgrau)",
+          "Ausführung": "Kellenwurf / Abrieb 5mm",
+          "Struktur": "Grober Strukturputz",
+          "Anwendung": "Dachgeschoss (3. OG)"
+        }
+      },
+      {
+        id: "aussen_fenstereinfassung",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Fenstereinfassungen Glattputz",
+        img: "Materialien/Aussenbereich/Aussenputz_Fenstereinfassung_Abrieb_0_5mm_NCS_S_0500-N.png",
+        specs: {
+          "Fabrikat": "NCS S 0500-N (Glattputz weiss)",
+          "Ausführung": "Feinabrieb 0.5mm geglättet",
+          "Zweck": "Kontrast-Fensterlaibung",
+          "Optik": "Hellweiss, kontrastierend"
+        }
+      },
+      {
+        id: "aussen_tuer_eg",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Aussentür Holzrahmen",
+        img: "Materialien/Aussenbereich/Aussentuer_Holzrahmentuere_RAL_7023.png",
+        specs: {
+          "Farbe": "RAL 7023 (Betongrau)",
+          "Ausführung": "Holz-Rahmentüre gestrichen",
+          "Anwendung": "Hauseingang",
+          "Typ": "Isolierverglaste Haustüre"
+        }
+      },
+      {
+        id: "aussen_gelaender",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Balkongeländer filigran",
+        img: "Materialien/Aussenbereich/Balkongelaender_feuerverzinkt_Maschendrahtnetz.png",
+        specs: {
+          "Material": "Stahl feuerverzinkt",
+          "Füllung": "Eingespanntes Maschendrahtnetz",
+          "Typ": "Filigrane Absturzsicherung",
+          "Anwendung": "Balkone Nordstrasse 3"
+        }
+      },
+      {
+        id: "aussen_beton",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Sichtbetonelemente",
+        img: "Materialien/Aussenbereich/Sichtbeton_Typ_4_1_Lauben_Balkone.png",
+        specs: {
+          "Klasse": "Sichtbeton Typ 4.1",
+          "Ausführung": "Vorfabrizierte Stützen & Decken",
+          "Struktur": "Präzises glattes Schalungsbild",
+          "Anwendung": "Lauben und Balkonträger"
+        }
+      },
+      {
+        id: "aussen_boden_lauben",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Hartbeton Laubengang",
+        img: "Materialien/Aussenbereich/Hartbetonueberzug_Laubengang_Besenstrich.png",
+        specs: {
+          "Ausführung": "Hartbetonüberzug",
+          "Oberfläche": "Besenstrich (rutschfest)",
+          "Eigenschaft": "Witterungsbeständig / BEHIG",
+          "Anwendung": "Bodenbelag Laubengang"
+        }
+      },
+      {
+        id: "aussen_raffstoren",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Raffstoren & Fensterrahmen",
+        img: "Materialien/Aussenbereich/Sonnenschutz_Raffstoren_VR_90_RAL_9007.png",
+        specs: {
+          "Farbe": "RAL 9007 (Aluminiumgrau)",
+          "Raffstoren": "Lamellen Typ VR 90",
+          "Rahmen": "Kunststoff-Metall-Profile",
+          "Antrieb": "Elektrisch betrieben"
+        }
+      },
+      {
+        id: "aussen_markise",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Sonnenschutz Markisenstoff",
+        img: "Materialien/Aussenbereich/Sonnenschutz_Markisenstoff_Acryl_Emotion_3-855.png",
+        specs: {
+          "Fabrikat": "Knickarmmarkise",
+          "Gewebe": "Acryl Emotion 3-855",
+          "Farbe": "Graubrauner Naturton",
+          "Eigenschaft": "UV- & wetterbeständig"
+        }
+      },
+      {
+        id: "aussen_render_facade",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Fassadenrendering (Visualisierung)",
+        img: "Materialien/Aussenbereich/Fassadenrendering_Gebaude_Nordstrasse_3.jpg",
+        specs: {
+          "Perspektive": "Visualisierung Hauptgebäude",
+          "Kombination": "Grünputze, Sichtbeton, Metall",
+          "Typ": "Aussenansicht Strassenseite",
+          "Zweck": "Architektur-Gesamteindruck"
+        }
+      },
+      {
+        id: "aussen_vis_1",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Fassadenansicht West",
+        img: "Materialien/Aussenbereich/Fassadenansicht_Visualisierung_1.png",
+        specs: {
+          "Ansicht": "Visualisierung Westseite",
+          "Details": "Balkone und feuerverzinkte Netze",
+          "Fokus": "Kombination Putzstruktur",
+          "Zweck": "Materialvisualisierung"
+        }
+      },
+      {
+        id: "aussen_vis_2",
+        category: "aussen",
+        categoryName: "Aussenbereich",
+        title: "Fassadenansicht Ost",
+        img: "Materialien/Aussenbereich/Fassadenansicht_Visualisierung_2.png",
+        specs: {
+          "Ansicht": "Visualisierung Laubengang",
+          "Details": "Stahlstützen und Zargen",
+          "Fokus": "Konstruktive Betonelemente",
+          "Zweck": "Materialvisualisierung"
+        }
+      },
+
+      // INNENBEREICH & KÜCHE
+      {
+        id: "innen_boden_mineral",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Wohnungs-Bodenbelag (Fugenlos)",
+        img: "Materialien/Innenbereich/Bodenbelag_Repoxit_Mineralstone_Natur.jpg",
+        specs: {
+          "Fabrikat": "Repoxit Mineralstone Natur",
+          "Tiefgrund": "Nanosol",
+          "Siegel": "Atramex transparent matt",
+          "Ausführung": "Fugenloser mineralischer Belag"
+        }
+      },
+      {
+        id: "innen_kueche_front",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Küchenfront Salbeigrün",
+        img: "Materialien/Innenbereich/Kuechenfront_Salbei_U19014.jpg",
+        specs: {
+          "Fabrikat": "Pfleiderer Salbei U19014",
+          "Struktur": "SD Sandpearl",
+          "Farbe": "Salbeigrün / NCS S 2010-G30Y",
+          "Optik": "Matt, edle Feinstruktur"
+        }
+      },
+      {
+        id: "innen_kueche_platte",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Küchen-Arbeitsplatte Granit",
+        img: "Materialien/Innenbereich/Kuechenarbeitsplatte_Atlantik_Black_poliert.jpg",
+        specs: {
+          "Fabrikat": "Real Stein Atlantik Black",
+          "Ausführung": "Poliert, Kanten gefast",
+          "Material": "Naturstein / Granit",
+          "Optik": "Tiefschwarz mit feinen Adern"
+        }
+      },
+      {
+        id: "innen_kombination_front_platte",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Musterkombination Küche",
+        img: "Materialien/Innenbereich/Kombination_Kuechenfront_Salbei_und_Atlantik_Black.jpg",
+        specs: {
+          "Kombination": "Salbei U19014 & Atlantik Black",
+          "Optik": "Naturstein poliert auf Salbei matt",
+          "Bemusterung": "Schreinerfreigabe-Foto",
+          "Zweck": "Visualisierung Kontrastwirkung"
+        }
+      },
+      {
+        id: "innen_platte_label",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Naturstein-Musterplatte",
+        img: "Materialien/Innenbereich/Kuechenarbeitsplatte_Atlantik_Black_Muster.jpg",
+        specs: {
+          "Hersteller": "Marazzi Natursteine AG",
+          "Material": "Atlantik Black poliert",
+          "Typ": "Mustertafel Handwerker",
+          "Zweck": "Haptischer Kontrollabgleich"
+        }
+      },
+      {
+        id: "innen_decke",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Wohnungsdecke Sichtbeton",
+        img: "Materialien/Innenbereich/Decke_Sichtbeton_Typ_4_1_lasiert.png",
+        specs: {
+          "Typ": "Sichtbeton Klasse 4.1",
+          "Schalung": "Präzises Tafelbild",
+          "Finish": "Fein transparent lasiert",
+          "Anwendung": "Decke Wohnräume / Korridor"
+        }
+      },
+      {
+        id: "innen_wand",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Mineralischer Wandabrieb",
+        img: "Materialien/Innenbereich/Wand_Abrieb_1_5mm_weiss.png",
+        specs: {
+          "Ausführung": "Mineralischer Abrieb 1.5mm",
+          "Farbe": "Weiss gestrichen (NCS S 0500-N)",
+          "Sockelleiste": "Holzsockelleiste weiss",
+          "Optik": "Modern, strukturierte Haptik"
+        }
+      },
+      {
+        id: "innen_sockel",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Sockelleiste Holz weiss",
+        img: "Materialien/Innenbereich/Sockelleiste_weiss.png",
+        specs: {
+          "Material": "Holz lackiert",
+          "Farbe": "Weiss matt",
+          "Höhe": "Standard-Sockelleiste",
+          "Zweck": "Sauberer Wand-Bodenabschluss"
+        }
+      },
+      {
+        id: "innen_tueren",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Innentüren Kunstharz",
+        img: "Materialien/Innenbereich/Innentueren_Colibri_104_Lichtgrau.png",
+        specs: {
+          "Fabrikat": "Colibri 104 Lichtgrau",
+          "Kern": "Röhrenspan-Türblatt",
+          "Zarge": "Stahlzarge gestrichen RAL 7023",
+          "Optik": "Flächenbündig, modern"
+        }
+      },
+      {
+        id: "innen_tuergriff",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Türdrücker Wohnungstüren",
+        img: "Materialien/Innenbereich/Tuerdruecker_Glutz_Memphis.png",
+        specs: {
+          "Fabrikat": "Glutz Memphis",
+          "Material": "Edelstahl matt",
+          "Rosette": "Gepresst / Fest-Drehbar gelagert",
+          "Design": "Modernistisch-Ergonomisch"
+        }
+      },
+      {
+        id: "innen_schalter",
+        category: "innen",
+        categoryName: "Innenbereich",
+        title: "Schalterprogramm Elektro",
+        img: "Materialien/Innenbereich/Elektro_Schalterprogramm_Edizio_liv.png",
+        specs: {
+          "Fabrikat": "Feller Edizio.liv",
+          "Farbe": "Weiss matt",
+          "Design": "Quadratisch, schwebende Optik",
+          "Umfang": "Lichtschalter & Steckdosen"
+        }
+      },
+
+      // SANITÄR & NASSZELLE
+      {
+        id: "sanitaer_waschtisch",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Waschtisch & Möbel",
+        img: "Materialien/Sanitaer_Apparate/Waschtisch_Alterna_dinea_mit_Moebel_dinea_S.png",
+        specs: {
+          "Waschtisch": "Alterna dinea (80 x 46cm, weiss)",
+          "Unterschrank": "Alterna dinea S (Breite 78.4cm)",
+          "Schubladen": "2 Auszüge mit Softclose",
+          "Möbelfront": "Newcastle Eiche (Argolite 126 MD)"
+        }
+      },
+      {
+        id: "sanitaer_mischer",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Duschmischer-Set AP",
+        img: "Materialien/Sanitaer_Apparate/Duschenmischer_Set_Alterna_smart_verchromt.png",
+        specs: {
+          "Fabrikat": "Alterna smart",
+          "Mischer": "Aufputz-Einhebelmischer",
+          "Garnitur": "Brausehalter & Handbrause",
+          "Finish": "Messing verchromt"
+        }
+      },
+      {
+        id: "sanitaer_waschtisch_mischer",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Waschtisch-Einlochmischer",
+        img: "Materialien/Sanitaer_Apparate/Einlochmischer_Waschtisch_Alterna_smart.png",
+        specs: {
+          "Fabrikat": "Alterna smart",
+          "Typ": "Einlochmischer mit Zugknopf",
+          "Auslauf": "Fest, Ausladung 130mm",
+          "Eigenschaft": "Eco-Kaltwasser in Mittelstellung"
+        }
+      },
+      {
+        id: "sanitaer_wc",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Wand-Klosett rimless",
+        img: "Materialien/Sanitaer_Apparate/Wand_Klozett_Laufen_Moderna_S_Classic_silent_rimless.png",
+        specs: {
+          "Fabrikat": "Laufen Moderna S Classic",
+          "WC-Sitz": "Moderna R slim (Softclose)",
+          "Spülung": "Rimless (spülrandlos, leise)",
+          "Montage": "Wandhängend"
+        }
+      },
+      {
+        id: "sanitaer_duschrinne",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Edelstahl-Duschrinne",
+        img: "Materialien/Sanitaer_Apparate/Duschrinne_Alterna_laina.png",
+        specs: {
+          "Fabrikat": "Alterna laina",
+          "Material": "Edelstahl mattiert",
+          "Ausführung": "Bodeneben, bündig eingefliest",
+          "Eigenschaft": "Barrierefrei nach BEHIG"
+        }
+      },
+      {
+        id: "sanitaer_heizkoerper",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Handtuchheizkörper",
+        img: "Materialien/Sanitaer_Apparate/Design_Heizkoerper_Zehnder_Toga_weiss.jpg",
+        specs: {
+          "Fabrikat": "Zehnder Toga",
+          "Abmessung": "114.8 x 50.0 cm",
+          "Farbe": "Weiss lackiert",
+          "Betrieb": "Zentralheizung warmwasserbetrieben"
+        }
+      },
+      {
+        id: "sanitaer_platte_boden",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Bodenplatten Bad",
+        img: "Materialien/Sanitaer_Apparate/Fliesen_Nasszelle_Boden_Cabana_Stein_Braun_D3919.jpg",
+        specs: {
+          "Fabrikat": "Cabana Designbelag",
+          "Typ": "Stein Braun (D3919)",
+          "Eigenschaft": "Rutschhemmend, feuchtraumgeeignet",
+          "Optik": "Elegantes, erdiges Dunkelbraun"
+        }
+      },
+      {
+        id: "sanitaer_moebel_front",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Holzstruktur Badmöbel",
+        img: "Materialien/Sanitaer_Apparate/Sanitaermoebel_Kunstharz_Argolite_Newcastle_Eiche.jpg",
+        specs: {
+          "Fabrikat": "Argolite 126 MD",
+          "Dekor": "Newcastle Eiche",
+          "Eigenschaft": "Wasserfester Melaminharz",
+          "Haptik": "Spürbare Holzmaserung"
+        }
+      },
+      {
+        id: "sanitaer_leuchte",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "LED-Badezimmerspiegel-Leuchte",
+        img: "Materialien/Sanitaer_Apparate/Wandleuchte_Visione_DS-U_1725-30_IP44.jpg",
+        specs: {
+          "Fabrikat": "Visione DS-U 1725-30",
+          "Schutzart": "IP44 (Spritzwassergeschützt)",
+          "Leuchtmittel": "LED warmweiss integriert",
+          "Länge": "172.5 cm (Linienleuchte)"
+        }
+      },
+      {
+        id: "sanitaer_spuelplatte",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Drückerplatte WC",
+        img: "Materialien/Sanitaer_Apparate/Betaetigungsplatte_Geberit_Sigma01_round_weiss.png",
+        specs: {
+          "Fabrikat": "Geberit Sigma01 round",
+          "Farbe": "Alpinweiss",
+          "Spülung": "2-Mengen-Spülsystem",
+          "Betätigung": "Frontal, mechanisch"
+        }
+      },
+      {
+        id: "sanitaer_papierhalter",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "WC-Papierhalter",
+        img: "Materialien/Sanitaer_Apparate/Papierhalter_Alterna_nonda_mit_Deckel.png",
+        specs: {
+          "Fabrikat": "Alterna nonda",
+          "Ausführung": "Mit verchromtem Deckel",
+          "Finish": "Hochglanz verchromt",
+          "Montage": "Wandmontage verdeckt"
+        }
+      },
+      {
+        id: "sanitaer_seifenhalter",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Drahtseifenkorb Dusche",
+        img: "Materialien/Sanitaer_Apparate/Drahtseifenhalter_Alterna_nonda.png",
+        specs: {
+          "Fabrikat": "Alterna nonda",
+          "Abmessung": "20.8 x 11.0 cm",
+          "Finish": "Messing verchromt",
+          "Montage": "Klebmontage ohne Bohren"
+        }
+      },
+      {
+        id: "sanitaer_badetuchstange",
+        category: "sanitaer",
+        categoryName: "Nasszelle",
+        title: "Badetuchstange 60cm",
+        img: "Materialien/Sanitaer_Apparate/Badetuchstange_Alterna_nonda_600mm.png",
+        specs: {
+          "Fabrikat": "Alterna nonda",
+          "Länge": "600 mm",
+          "Finish": "Messing verchromt",
+          "Eigenschaft": "Schwere Ausführung, stabil"
+        }
+      },
+
+      // VISUALISIERUNGEN
+      {
+        id: "vis_kueche_3_5",
+        category: "visu",
+        categoryName: "Visualisierungen",
+        title: "Küche 3.5 Zimmer-Wohnung",
+        img: "Materialien/Visualisierungen/Visualisierung_Kueche_3_5_Zimmer_Wohnung.jpg",
+        specs: {
+          "Typ": "Küche in L-Form mit Insel",
+          "Frontfarbe": "Salbei U19014 (NCS S 2010-G30Y)",
+          "Abdeckung": "Atlantik Black Granit poliert",
+          "Rückwand": "Glasrückwand neutralgrau"
+        }
+      },
+      {
+        id: "vis_kueche_2_5",
+        category: "visu",
+        categoryName: "Visualisierungen",
+        title: "Küche 2.5 Zimmer-Wohnung",
+        img: "Materialien/Visualisierungen/Visualisierung_Kueche_2_5_Zimmer_Wohnung.jpg",
+        specs: {
+          "Typ": "Einzeilige Küchenzeile",
+          "Frontfarbe": "Salbei U19014 (NCS S 2010-G30Y)",
+          "Abdeckung": "Atlantik Black Granit poliert",
+          "Garderobe": "Angrenzend deckenhoch integriert"
+        }
+      },
+      {
+        id: "vis_kueche_1_5",
+        category: "visu",
+        categoryName: "Visualisierungen",
+        title: "Küche 1.5 Zimmer-Wohnung",
+        img: "Materialien/Visualisierungen/Visualisierung_Kueche_1_5_Zimmer_Wohnung.jpg",
+        specs: {
+          "Typ": "Kompaktküche linear",
+          "Frontfarbe": "Salbei U19014 (NCS S 2010-G30Y)",
+          "Abdeckung": "Atlantik Black Granit poliert",
+          "Zielgruppe": "Studenten &amp; Singles"
+        }
+      },
+      {
+        id: "vis_garderobe_3_5",
+        category: "visu",
+        categoryName: "Visualisierungen",
+        title: "Garderobenschrank 3.5 Zimmer",
+        img: "Materialien/Visualisierungen/Visualisierung_Garderobe_3_5_Zimmer_Wohnung.jpg",
+        specs: {
+          "Typ": "Korridorschrank deckenhoch",
+          "Fronten": "Kunstharzbeschichtet Salbeigrün",
+          "Einbauten": "Mit integrierter Sitznische",
+          "Details": "Inklusive Kleiderstange &amp; Fachböden"
+        }
+      }
+    ];
+
+    let currentCategory = "all";
+
+    // Initialize list counts and render
+    window.onload = function() {
+      updateCounts();
+      renderGrid();
+    };
+
+    function updateCounts() {
+      document.getElementById('count-all').innerText = materials.length;
+      document.getElementById('count-aussen').innerText = materials.filter(m => m.category === 'aussen').length;
+      document.getElementById('count-innen').innerText = materials.filter(m => m.category === 'innen').length;
+      document.getElementById('count-sanitaer').innerText = materials.filter(m => m.category === 'sanitaer').length;
+      document.getElementById('count-visu').innerText = materials.filter(m => m.category === 'visu').length;
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      
+      // Update buttons active class
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`btn-${cat}`).classList.add('active');
+
+      // Update text labels
+      const labels = {
+        all: "Alle Bereiche",
+        aussen: "Aussenbereich",
+        innen: "Innenbereich & Küche",
+        sanitaer: "Nasszelle",
+        visu: "Visualisierungen"
+      };
+      document.getElementById('current-category-label').innerText = labels[cat];
+
+      filterMaterials();
+    }
+
+    function renderGrid(dataList = materials) {
+      const container = document.getElementById('materials-container');
+      container.innerHTML = '';
+
+      if (dataList.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 4rem; opacity: 0.5;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔍</div>
+            <p>Keine Materialien gefunden, die Ihren Kriterien entsprechen.</p>
+          </div>
+        `;
+        document.getElementById('visible-count').innerText = 0;
+        document.getElementById('total-count').innerText = materials.length;
+        return;
+      }
+
+      dataList.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'material-card';
+        card.setAttribute('data-id', m.id);
+
+        let specsHtml = '';
+        let specsCopyText = `${m.title}: `;
+        
+        for (const [key, val] of Object.entries(m.specs)) {
+          specsHtml += `
+            <div class="spec-row">
+              <span class="spec-key">${key}:</span>
+              <span class="spec-value" title="${val}">${val}</span>
+            </div>
+          `;
+          specsCopyText += `${key}: ${val} | `;
+        }
+        specsCopyText = specsCopyText.slice(0, -3); // Remove last ' | '
+
+        card.innerHTML = `
+          <div class="material-img-wrap" onclick="openModal('${m.img}', '${m.title.replace(/'/g, "\\'")}', '${m.specs["Fabrikat"] || m.specs["Typ"] || ""}')">
+            <span class="category-tag">${m.categoryName}</span>
+            <img class="material-img" src="${m.img}" alt="${m.title}" loading="lazy">
+          </div>
+          <div class="material-content">
+            <h3 class="material-title">${m.title}</h3>
+            <div class="material-spec-list">
+              ${specsHtml}
+            </div>
+            <div class="card-footer">
+              <button class="copy-btn" onclick="copySpecs('${specsCopyText.replace(/'/g, "\\'")}')">
+                📋 Spezifikation kopieren
+              </button>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      document.getElementById('visible-count').innerText = dataList.length;
+      document.getElementById('total-count').innerText = materials.length;
+    }
+
+    function filterMaterials() {
+      const query = document.getElementById('catalog-search').value.toLowerCase().trim();
+
+      const filtered = materials.filter(m => {
+        // Filter by category
+        if (currentCategory !== "all" && m.category !== currentCategory) {
+          return false;
+        }
+
+        // Filter by search query
+        if (query === "") {
+          return true;
+        }
+
+        const matchTitle = m.title.toLowerCase().includes(query);
+        const matchSpecs = Object.entries(m.specs).some(([k, v]) => 
+          k.toLowerCase().includes(query) || v.toLowerCase().includes(query)
+        );
+
+        return matchTitle || matchSpecs;
+      });
+
+      renderGrid(filtered);
+    }
+
+    function copySpecs(text) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("Materialdaten in Zwischenablage kopiert!");
+      }, function(err) {
+        console.error('Kopieren fehlgeschlagen: ', err);
+      });
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast-message');
+      const toastText = document.getElementById('toast-text');
+      
+      toastText.innerText = text;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Modal view functions
+    function openModal(imgSrc, title, spec) {
+      document.getElementById('modal-image-src').src = imgSrc;
+      document.getElementById('modal-material-title').innerText = title;
+      document.getElementById('modal-material-desc').innerText = spec;
+      document.getElementById('image-modal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('image-modal').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap');
+      
+      .brand-title {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 23px;
+        fill: #333C3A;
+        letter-spacing: 0.22em;
+        text-anchor: middle;
+      }
+      
+      .brand-meta {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        font-size: 9.5px;
+        fill: #B5945B;
+        letter-spacing: 0.4em;
+        text-anchor: middle;
+      }
+      
+      .brand-subtitle {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 500;
+        font-size: 10px;
+        fill: #6DA095;
+        letter-spacing: 0.3em;
+        text-anchor: middle;
+      }
+      
+      .plaque-outer {
+        fill: none;
+        stroke: #B5945B;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      
+      .plaque-inner {
+        fill: none;
+        stroke: #6DA095;
+        stroke-width: 1;
+        stroke-dasharray: 3 3;
+        opacity: 0.55;
+      }
+      
+      .corner-dot {
+        fill: #B5945B;
+      }
+      
+      .divider-line {
+        fill: none;
+        stroke: #333C3A;
+        stroke-width: 0.75;
+        opacity: 0.15;
+      }
+    </style>
+  </defs>
+
+  <!-- Background (transparent) -->
+  <rect width="100%" height="100%" fill="none" />
+
+  <!-- Architectural Plaque/Crest -->
+  <g transform="translate(0, 0)">
+    <!-- Outer Octagonal Plaque Frame -->
+    <polygon points="70,140 330,140 350,160 350,240 330,260 70,260 50,240 50,160" class="plaque-outer" />
+    
+    <!-- Inner Octagonal Plaque Frame (Dashed Minzgrün) -->
+    <polygon points="75,145 325,145 344,164 344,236 325,255 75,255 56,236 56,164" class="plaque-inner" />
+    
+    <!-- Corner Decor Screws/Dots -->
+    <circle cx="75" cy="165" r="2.5" class="corner-dot" />
+    <circle cx="325" cy="165" r="2.5" class="corner-dot" />
+    <circle cx="75" cy="235" r="2.5" class="corner-dot" />
+    <circle cx="325" cy="235" r="2.5" class="corner-dot" />
+    
+    <!-- Typography layout inside the Plaque -->
+    <!-- Top line: Amriswil (Bronze) -->
+    <text x="204" y="173" class="brand-meta">AMRISWIL</text>
+    
+    <!-- Divider -->
+    <line x1="130" y1="184" x2="270" y2="184" class="divider-line" />
+    
+    <!-- Main Center line: Nordstrasse 3 (Charcoal) -->
+    <text x="203" y="209" class="brand-title">NORDSTRASSE 3</text>
+    
+    <!-- Divider -->
+    <line x1="130" y1="219" x2="270" y2="219" class="divider-line" />
+    
+    <!-- Bottom line: Mietwohnungen (Minzgrün) -->
+    <text x="202" y="238" class="brand-subtitle">MIETWOHNUNGEN</text>
+  </g>
+</svg>

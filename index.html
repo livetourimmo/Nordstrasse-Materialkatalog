@@ -12,18 +12,19 @@
   
   <style>
     :root {
-      --color-brand-primary: #506764;     /* Mineraltann */
-      --color-brand-secondary: #B9C3B1;   /* Küchensalbei */
-      --color-brand-bg: #FAF8F5;          /* Cremeweiss */
+      --color-brand-primary: #333C3A;     /* Graphit-Charcoal (Kontraststark & Modern) */
+      --color-brand-secondary: #B9C3B1;   /* Küchensalbei (Pfleiderer Salbei U19014) */
+      --color-brand-bg: #F4F6F5;          /* Frisch-Kalkweiss (Dezentes Off-White) */
       --color-brand-dark: #1C2022;        /* Atlantik Black */
-      --color-brand-accent: #B5945B;      /* Warmbronze */
+      --color-brand-accent: #6DA095;      /* Frisch-Minzgrün (Modern & Edel) */
+      --color-brand-accent-secondary: #B5945B; /* Warmbronze */
       
       --color-white: #ffffff;
       --color-border: rgba(0, 0, 0, 0.08);
       
       --shadow-sm: 0 2px 8px rgba(28, 32, 34, 0.03);
-      --shadow-md: 0 10px 30px rgba(28, 32, 34, 0.06);
-      --shadow-lg: 0 20px 50px rgba(28, 32, 34, 0.12);
+      --shadow-md: 0 10px 30px rgba(28, 32, 34, 0.05);
+      --shadow-lg: 0 20px 50px rgba(28, 32, 34, 0.1);
       
       --radius-sm: 6px;
       --radius-md: 14px;
@@ -92,7 +93,7 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.25em;
-      color: var(--color-brand-accent);
+      color: var(--color-brand-accent-secondary);
       font-weight: 700;
       margin-bottom: 0.25rem;
     }
@@ -123,9 +124,9 @@
     }
 
     .search-input:focus {
-      border-color: var(--color-brand-primary);
+      border-color: var(--color-brand-accent);
       background-color: var(--color-white);
-      box-shadow: 0 0 0 3px rgba(80, 103, 100, 0.15);
+      box-shadow: 0 0 0 3px rgba(109, 160, 149, 0.15);
     }
 
     .search-icon {
@@ -171,13 +172,13 @@
     }
 
     .filter-btn:hover {
-      background-color: rgba(80, 103, 100, 0.05);
-      color: var(--color-brand-primary);
+      background-color: rgba(109, 160, 149, 0.05);
+      color: var(--color-brand-accent);
     }
 
     .filter-btn.active {
       background-color: var(--color-brand-primary);
-      color: var(--color-brand-bg);
+      color: var(--color-white);
     }
 
     .filter-count {
@@ -220,7 +221,7 @@
     }
 
     .catalog-meta strong {
-      color: var(--color-brand-primary);
+      color: var(--color-brand-accent);
     }
 
     /* Grid layout */
@@ -345,7 +346,7 @@
       border-radius: 4px;
       font-weight: 600;
       cursor: pointer;
-      color: var(--color-brand-primary);
+      color: var(--color-brand-accent);
       transition: var(--transition-fast);
       display: flex;
       align-items: center;
@@ -353,9 +354,9 @@
     }
 
     .copy-btn:hover {
-      background-color: var(--color-brand-primary);
+      background-color: var(--color-brand-accent);
       color: var(--color-white);
-      border-color: var(--color-brand-primary);
+      border-color: var(--color-brand-accent);
     }
 
     /* Modal Image Zoom */
